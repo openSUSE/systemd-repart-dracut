@@ -22,6 +22,8 @@ After=combustion.service
 After=ignition-complete.target
 # Create partitions before d-e-t is running
 Before=disk-encryption-tool-dracut.service
+# Without DefaultDependencies the target would be reached without us
+Before=firstboot.target
 
 #Conflicts=umount.target
 #Conflicts=dracut-emergency.service emergency.service emergency.target
